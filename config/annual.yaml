@@ -1,0 +1,6 @@
+# Study run: full weather year 2013.
+run:
+  name: grid-delay-2013
+
+atlite:
+  default_cutout: europe-2013-sarah3-era5

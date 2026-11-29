@@ -1,0 +1,45 @@
+# Settings of the delay scenarios and the evaluation (own code, not PyPSA-Eur).
+
+# Federal states of the 50Hertz control area as NUTS1 codes:
+# Berlin, Brandenburg, Hamburg, Mecklenburg-Vorpommern, Saxony, Saxony-Anhalt, Thuringia.
+zone_regions: [DE3, DE4, DE6, DE8, DED, DEE, DEG]
+
+# Link names of the corridors in the clustered network. PyPSA-Eur keeps the first
+# list a project appears in, so DC1 to DC4 carry their TYNDP 2020 names
+# (TYNDP2020_10 is project 254, which the NEP list calls DC2).
+corridor_links:
+  DC1: [TYNDP2020_23_NEP_DC1]
+  DC2: [TYNDP2020_10]
+  DC3: [TYNDP2020_1_NEP_DC3]
+  DC4: [TYNDP2020_2_NEP_DC4]
+  DC5: [DC5]
+
+scenarios:
+  A:
+    label: Alle Vorhaben bis 2030 in Betrieb
+    delayed: []
+  B:
+    label: Nur DC5 (SuedOstLink) verzögert
+    delayed: [DC5]
+  C:
+    label: Alle fünf DC-Korridore verzögert
+    delayed: [DC1, DC2, DC3, DC4, DC5]
+
+# Assumed value of lost load in the dispatch runs.
+load_shedding_cost_eur_per_mwh: 10000
+
+solver:
+  name: highs
+  options:
+    solver: ipm
+    run_crossover: "off"
+    primal_feasibility_tolerance: 1.0e-07
+    dual_feasibility_tolerance: 1.0e-07
+    ipm_optimality_tolerance: 1.0e-08
+
+# Existing capacity is raised to at least these values before the optimisation.
+capacity_floors:
+  # installed solar capacity in Germany at the end of 2025, Bundesnetzagentur press
+  # release of 8 January 2026 (first figures):
+  # https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20260108_EEG.html
+  - {country: DE, carrier: solar, p_nom_mw: 117000}

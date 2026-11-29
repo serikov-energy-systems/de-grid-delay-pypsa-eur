@@ -1,0 +1,16 @@
+carrier,zone_gw,germany_gw
+CCGT,7.19616,34.2624
+OCGT,1.29036,7.71822
+biomass,2.02774,8.45044
+coal,0,13.4357
+geothermal,0,0.0525
+lignite,6.73971,14.1667
+offwind-ac,2.14322,13.0087
+offwind-dc,0,0
+offwind-float,0,0
+oil,1.08429,5.7866
+onwind,36.162,118.506
+ror,0.162903,4.10784
+solar,25.8324,74.1671
+solar-hsat,0,0
+waste,0.656151,2.98349

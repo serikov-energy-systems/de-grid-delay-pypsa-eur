@@ -1,0 +1,93 @@
+# Study configuration on top of config/config.default.yaml of PyPSA-Eur v2026.11.1.
+# Electricity only, Germany by federal state, neighbours by country, horizon 2030.
+
+tutorial: false
+
+run:
+  disable_progressbar: true
+
+foresight: overnight
+planning_horizons:
+- 2030
+
+countries:
+- AT
+- BE
+- CH
+- CZ
+- DE
+- DK
+- FR
+- LU
+- NL
+- 'NO'
+- PL
+- SE
+
+enable:
+  drop_leap_day: true
+
+# A fixed CO2 price instead of a CO2 cap (assumption), so emissions are a result.
+co2_budget:
+  relative: false
+  upper:
+  lower:
+
+costs:
+  emission_prices:
+    enable: true
+    co2: 100.0
+
+electricity:
+  powerplants_filter: "(DateOut > 2030 or DateOut != DateOut) and (DateIn < 2031 or DateIn != DateIn)"
+  transmission_limit: v1.0
+
+sector:
+  enabled: false
+
+clustering:
+  mode: administrative
+  administrative:
+    level: 0
+    countries:
+      DE: 1
+  temporal:
+    averaging: 6h
+
+# Only projects planned up to 2030: PyPSA-Eur does not filter projects by build year,
+# so scripts/prepare_projects.py writes filtered copies of the upstream project lists.
+transmission_projects:
+  include:
+    tyndp2020: false
+    nep: false
+    manual: false
+    study2030_tyndp2020: true
+    study2030_nep: true
+    study2030_manual: true
+  new_link_capacity: keep
+
+# Project links come in as one-directional (p_min_pu = 0) while the existing HVDC
+# links of the base grid are bidirectional; make all DC links bidirectional.
+adjustments:
+  electricity:
+    absolute:
+      Link:
+        DC:
+          p_min_pu: -1.0
+
+solving:
+  solver:
+    name: highs
+    options: highs-study
+  solver_options:
+    # interior point with crossover: without crossover HiGHS ended with status Unknown
+    highs-study:
+      threads: 1
+      solver: ipm
+      run_crossover: 'on'
+      primal_feasibility_tolerance: 1.0e-06
+      dual_feasibility_tolerance: 1.0e-06
+      random_seed: 123
+  options:
+    transmission_losses: false
+  mem_mb: 8000

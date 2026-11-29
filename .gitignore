@@ -1,0 +1,7 @@
+__pycache__/
+.ruff_cache/
+.venv/
+local.env
+# networks are large and rebuilt by run_study.sh
+*.nc
+results/grid-delay-debug/

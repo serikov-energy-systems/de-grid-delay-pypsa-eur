@@ -1,0 +1,16 @@
+metric,A,B,C
+zone_vre_available_twh,129.224,129.224,129.224
+zone_vre_used_twh,107.484,103.329,102.15
+zone_vre_curtailed_twh,21.7399,25.8953,27.0745
+zone_price_eur_per_mwh,44.7604,44.32,46.6025
+rest_vre_available_twh,317.519,317.519,317.519
+rest_vre_used_twh,309.949,310.592,305.49
+rest_vre_curtailed_twh,7.56942,6.92701,12.0288
+rest_price_eur_per_mwh,50.7285,51.2121,53.4237
+zone_net_exports_twh,32.7301,28.2849,28.0969
+country_emissions_mt,8.42287,8.70486,10.794
+system_operating_cost_meur,16552.2,16748.3,17678.9
+system_load_shed_gwh,2.28939e-07,2.22208e-07,5.67551e-08
+zone_mean_congested_share,0.222401,0.183519,0.17393
+balance_error_mw,2.45564e-11,2.95586e-11,2.18279e-11
+period_hours,8760,8760,8760

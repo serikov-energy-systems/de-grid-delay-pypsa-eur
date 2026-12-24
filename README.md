@@ -207,3 +207,5 @@ Tests (a two-node network with a known solution) and style check:
 PyPSA-Eur is developed by its contributors and released under the MIT licence; its input
 data have their own terms (see the model's `doc/data_sources.md`). This repository
 contains neither model code nor input data.
+
+Code: MIT licence. Data keep the licences of their sources.
